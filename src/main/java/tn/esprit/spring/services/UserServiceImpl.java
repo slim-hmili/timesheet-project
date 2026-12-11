@@ -33,12 +33,12 @@ public class UserServiceImpl implements IUserService {
 		User utilisateur = null; 
 
 		try {
-			// TODO Log à ajouter en début de la méthode 
+			l.info("In addUser() : ");
 			utilisateur = userRepository.save(u); 
-			// TODO Log à ajouter à la fin de la méthode 
+			l.info("Out of addUser() : ");
 
 		} catch (Exception e) {
-			// TODO log ici : l....("error in addUser() : " + e);
+			l.error("error in addUser() : " + e);
 		}
 
 		return utilisateur; 
@@ -48,16 +48,15 @@ public class UserServiceImpl implements IUserService {
 	public User updateUser(User u) {
 
 		User userUpdated = null; 
-		User u_saved = null; 
 
 		
 		try {
-			// TODO Log à ajouter en début de la méthode 
+			l.info("In updateUser() : ");
 			userUpdated = userRepository.save(u); 
-			// TODO Log à ajouter à la fin de la méthode 
+			l.info("Out of updateUser() : ");
 
 		} catch (Exception e) {
-			// TODO log ici : l....("error in updateUser() : " + e);
+			l.error("error in updateUser() : " + e);
 		}
 
 		return userUpdated; 

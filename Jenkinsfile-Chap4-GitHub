@@ -1,0 +1,15 @@
+pipeline {
+    agent any
+    stages {
+        stage('GIT') {
+            steps {
+                git branch: 'master', url: 'https://github.com/slim-hmili/timesheet-project.git'
+            }
+        }
+        stage('Maven') {
+            steps {
+                sh 'mvn clean compile'
+            }
+        }
+    }
+}

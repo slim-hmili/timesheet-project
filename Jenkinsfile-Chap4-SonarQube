@@ -1,0 +1,20 @@
+pipeline {
+    agent any
+    stages {
+        stage('GIT') {
+            steps {
+                git branch: 'master', url: 'https://github.com/slim-hmili/timesheet-project.git'
+            }
+        }
+        stage('COMPILATION') {
+            steps {
+                sh 'mvn clean compile'
+            }
+        }
+        stage('ANALYSIS') {
+            steps {
+                sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.login=sqa_6b4dc081daaa0e109f7ee3715a5399120210c427'
+            }
+        }
+    }
+}
