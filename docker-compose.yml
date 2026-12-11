@@ -13,7 +13,7 @@ services:
       - timesheetvol:/var/lib/mysql
 
   timesheet:
-    image: timesheet-selim-4SSA6
+    image: timesheet-selim-4ssa6
     container_name: timesheet
     ports:
       - "8082:8082"
