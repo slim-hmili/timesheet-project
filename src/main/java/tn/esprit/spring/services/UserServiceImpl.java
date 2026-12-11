@@ -21,9 +21,16 @@ public class UserServiceImpl implements IUserService {
 	private static final Logger l = LogManager.getLogger(UserServiceImpl.class);
 
 	@Override
-	public List<User> retrieveAllUsers() { 
-
-		return null;
+	public List<User> retrieveAllUsers() {
+		List<User> users = null;
+		try {
+			l.info("In retrieveAllUsers() : ");
+			users = (List<User>) userRepository.findAll();
+			l.info("Out of retrieveAllUsers() : ");
+		} catch (Exception e) {
+			l.error("error in retrieveAllUsers() : " + e);
+		}
+		return users;
 	}
 
 
